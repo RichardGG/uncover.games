@@ -148,7 +148,8 @@ const clearFilters = () => {
         Name
       </label>
       <InputText
-        v-model="appStore.currentFilter.Settings.Name"
+        :model-value="appStore.currentFilter.Settings.Name"
+        @update:model-value="appStore.currentFilter.Settings.Name = $event ?? null"
       />
     </div>
     <div class="mt-1 flex items-center justify-between">
@@ -163,7 +164,8 @@ const clearFilters = () => {
         Version
       </label>
       <InputText
-        v-model="appStore.currentFilter.Settings.Version"
+        :model-value="appStore.currentFilter.Settings.Version"
+        @update:model-value="appStore.currentFilter.Settings.Version = $event ?? null"
       />
     </div>
     <div class="mt-1 flex items-center justify-between">

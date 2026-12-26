@@ -10,6 +10,10 @@ const props = defineProps({
   },
 })
 
+const emit = defineEmits<{
+  click: [event: MouseEvent]
+}>()
+
 const driveStore = useDriveStore()
 
 const url = ref('')
@@ -41,6 +45,7 @@ watch(
 <template>
   <div
     class="h-full relative flex justify-center items-center overflow-hidden rounded-lg"
+    @click="emit('click', $event)"
   >
     <div
       :style="`background-image: url(${url})`"

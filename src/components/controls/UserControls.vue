@@ -49,7 +49,11 @@ const handleReset = () => {
       class="mr-2"
     >
       <InputIcon class="pi pi-search" />
-      <InputText v-model="appStore.currentFilter.Settings.Name" type="text" />
+      <InputText
+        :model-value="appStore.currentFilter.Settings.Name"
+        type="text"
+        @update:model-value="appStore.currentFilter.Settings.Name = $event ?? null"
+      />
     </IconField>
 
     <Button
